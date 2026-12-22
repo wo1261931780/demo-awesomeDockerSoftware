@@ -2,3 +2,15 @@
 Thumbs.db
 Firefly III/.importer.env
 budibase/.env
+
+# Untrack local environment secrets (use Firefly III/.env.example)
+Firefly III/.env
+
+# Untrack local environment secrets (use Firefly III/.db.env.example)
+Firefly III/.db.env
+
+# Untrack local environment secrets (use maybe/.env.example)
+maybe/.env
+
+# Untrack local environment secrets (use safeline/.env.example)
+safeline/.env
