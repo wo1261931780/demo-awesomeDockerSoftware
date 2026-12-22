@@ -1,7 +1,6 @@
 <script setup lang="ts">
 
 import {ShortcutKey} from "@/types.ts";
-import {$ref} from "vue/macros";
 import FeedbackModal from "@/components/toolbar/FeedbackModal.vue";
 import BaseIcon from "@/components/BaseIcon.vue";
 import Tooltip from "@/components/Tooltip.vue";

@@ -3,7 +3,6 @@
 import {Icon} from "@iconify/vue";
 import IconWrapper from "@/components/IconWrapper.vue";
 import Tooltip from "@/components/Tooltip.vue";
-import {$ref} from "vue/macros";
 
 let show = $ref(false)
 

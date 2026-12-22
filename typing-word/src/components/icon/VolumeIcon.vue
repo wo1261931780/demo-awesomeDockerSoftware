@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {Icon} from "@iconify/vue";
-import {$ref} from "vue/macros";
 import IconWrapper from "@/components/IconWrapper.vue";
 import Tooltip from "@/components/Tooltip.vue";
 import {ShortcutKey} from "@/types.ts";

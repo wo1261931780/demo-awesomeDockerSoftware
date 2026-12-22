@@ -1,7 +1,6 @@
 <script setup lang="ts">
 
 import Input from "@/components/Input.vue";
-import {$computed, $ref} from "vue/macros";
 import {Article} from "@/types.ts";
 import BaseList from "@/components/list/BaseList.vue";
 

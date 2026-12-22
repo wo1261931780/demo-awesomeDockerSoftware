@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { DefaultWord, ShortcutKey, Word } from "@/types.ts";
 import VolumeIcon from "@/components/icon/VolumeIcon.vue";
-import { $computed, $ref } from "vue/macros";
 import { useBaseStore } from "@/stores/base.ts";
 import { usePracticeStore } from "@/stores/practice.ts";
 import { useSettingStore } from "@/stores/setting.ts";
