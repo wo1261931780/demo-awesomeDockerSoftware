@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<{
   showTranslate?: boolean
   showWord?: boolean
 }>(), {
-  list: [],
+  list: (): Word[] => [],
   showTranslate: true,
   showWord: true
 })

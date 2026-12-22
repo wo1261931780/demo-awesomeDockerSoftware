@@ -11,7 +11,7 @@ import {
   renewSectionTexts,
   renewSectionTranslates
 } from "@/hooks/translate.ts";
-import * as copy from "copy-to-clipboard";
+import copy from "copy-to-clipboard";
 import {MessageBox} from "@/utils/MessageBox.tsx";
 import {getSplitTranslateText} from "@/hooks/article.ts";
 import {cloneDeep} from "lodash-es";

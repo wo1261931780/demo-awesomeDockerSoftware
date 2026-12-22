@@ -10,7 +10,7 @@ import BaseButton from "@/components/BaseButton.vue";
 import { APP_NAME, EXPORT_DATA_KEY, SAVE_DICT_KEY, SAVE_SETTING_KEY, SoundFileOptions } from "@/utils/const.ts";
 import VolumeIcon from "@/components/icon/VolumeIcon.vue";
 import { BaseState, useBaseStore } from "@/stores/base.ts";
-import * as copy from "copy-to-clipboard";
+import copy from "copy-to-clipboard";
 import { saveAs } from "file-saver";
 import { checkAndUpgradeSaveDict, checkAndUpgradeSaveSetting, shakeCommonDict } from "@/utils";
 import { dayjs } from "element-plus";
@@ -100,8 +100,8 @@ function importData(e) {
   // no()
   let reader = new FileReader();
   reader.onload = function (v) {
-    let str = v.target.result;
-    if (str) {
+    let str = v.target?.result;
+    if (typeof str === 'string') {
       let obj = JSON.parse(str)
       if (obj.version === EXPORT_DATA_KEY.version) {
 

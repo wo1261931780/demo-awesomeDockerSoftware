@@ -30,7 +30,7 @@ useDisableEventListener(() => focus)
           width="20"/>
     <input type="text"
            :value="modelValue"
-           @input="e=>$emit('update:modelValue',e.target.value)"
+           @input="e=>$emit('update:modelValue',(e.target as HTMLInputElement).value)"
     >
     <transition name="fade">
       <Close v-if="modelValue" @click="$emit('update:modelValue','')"/>

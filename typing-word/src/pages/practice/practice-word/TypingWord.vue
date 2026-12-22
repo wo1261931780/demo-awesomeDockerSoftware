@@ -27,7 +27,7 @@ interface IProps {
 }
 
 const props = withDefaults(defineProps<IProps>(), {
-  words: [],
+  words: (): Word[] => [],
   index: -1
 })
 

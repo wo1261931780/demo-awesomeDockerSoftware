@@ -25,7 +25,7 @@ let draggable = $ref(false)
 let localList = $computed({
   get() {
     if (searchKey) {
-      return props.list.filter((item: Article) => {
+      return (props.list as any[]).filter((item: any) => {
         //把搜索内容，分词之后，判断是否有这个词，比单纯遍历包含体验更好
         return searchKey.toLowerCase().split(' ').filter(v => v).some(value => {
           return item.title.toLowerCase().includes(value) || item.titleTranslate.toLowerCase().includes(value)

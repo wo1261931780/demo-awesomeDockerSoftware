@@ -170,13 +170,13 @@ function handleChangeCurrentChapter(val: {
 function checkRepeatWord(
     words: Word[],
     targetList: Word[],
-    concatNoRepeat: Function,
-    concatRepeat: Function,
-    notice?: Function
+    concatNoRepeat: (list: Word[]) => void,
+    concatRepeat: (list: Word[]) => void,
+    notice?: () => void
 ) {
-  let repeatWords = []
-  let noRepeatWords = []
-  words.map((v: any) => {
+  let repeatWords: Word[] = []
+  let noRepeatWords: Word[] = []
+  words.map((v: Word) => {
     let rIndex = targetList.findIndex(s => s.name === v.name)
     if (rIndex > -1) {
       v.index = rIndex
@@ -331,7 +331,7 @@ async function onSubmitWord() {
         data.id = nanoid(6)
         data.checked = false
         let r = list.find(v => v.name === wordForm.name)
-        if (r) return ElMessage.warning('已有相同名称单词！')
+        if (r) return void ElMessage.warning('已有相同名称单词！')
         else list.push(data)
         runtimeStore.editDict.originWords.push(data)
         runtimeStore.editDict.words.push(data)

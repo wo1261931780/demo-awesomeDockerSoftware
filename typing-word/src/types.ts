@@ -5,6 +5,7 @@ import myFlag from "@/assets/img/flags/my.png";
 import {DefaultChapterWordNumber} from "@/stores/setting.ts";
 
 export type Word = {
+  index?: number,
   "name": string,
   "usphone": string,
   "ukphone": string,
@@ -76,6 +77,8 @@ export enum TranslateType {
 }
 
 export interface Article {
+  index?: number,
+  checked?: boolean,
   id: string,
   title: string,
   titleTranslate: string,

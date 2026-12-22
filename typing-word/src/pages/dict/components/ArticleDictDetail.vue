@@ -20,7 +20,7 @@ import {MessageBox} from "@/utils/MessageBox.tsx";
 import {syncMyDictList} from "@/hooks/dict.ts";
 import {useWindowClick} from "@/hooks/event.ts";
 import ArticleList from "@/components/list/ArticleList.vue";
-import * as copy from "copy-to-clipboard";
+import copy from "copy-to-clipboard";
 import {getTranslateText} from "@/hooks/article.ts";
 
 const emit = defineEmits<{
@@ -35,7 +35,7 @@ let article: Article = $ref(cloneDeep(DefaultArticle))
 let isEditDict = $ref(false)
 let showExport = $ref(false)
 let loading = $ref(false)
-let listRef = $ref()
+let listRef: any = $ref()
 useWindowClick(() => showExport = false)
 
 const isPinDict = $computed(() => {
@@ -163,9 +163,9 @@ function importData(e: any) {
           }
           return article
         }
-      }).filter(v => v)
+      }).filter((v): v is Article => Boolean(v))
 
-      let repeat = []
+      let repeat: Article[] = []
       let noRepeat = []
       articles.map((v: any) => {
         let rIndex = runtimeStore.editDict.articles.findIndex(s => s.title === v.title)
@@ -210,8 +210,8 @@ function importData(e: any) {
 function exportData(val: {
   type: string,
   data?: Article
-}) {
-  copy(JSON.stringify(cloneDeep(runtimeStore.editDict.articles).map(v => {
+}): void {
+  void copy(JSON.stringify(cloneDeep(runtimeStore.editDict.articles).map(v => {
     delete v.sections
     return v
   })))
@@ -221,7 +221,8 @@ function exportData(val: {
   let filename = ''
   if (type === 'chapter') {
     if (!data.id) {
-      return ElMessage.error('请选择文章')
+      ElMessage.error('请选择文章')
+      return
     }
     list = [data]
     filename = runtimeStore.editDict.name + `-${data.title}`
@@ -299,7 +300,7 @@ defineExpose({getDictDetail, add, editDict})
                 导出选项
               </div>
               <div class="mini-row">
-                <BaseButton size="small" @click="exportData({type:'all',data:[]})">全部文章</BaseButton>
+                <BaseButton size="small" @click="exportData({type:'all'})">全部文章</BaseButton>
               </div>
               <div class="mini-row">
                 <BaseButton size="small" @click="exportData({type:'chapter',data:article})">当前章节</BaseButton>

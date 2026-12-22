@@ -17,7 +17,7 @@ import MiniDialog from "@/components/dialog/MiniDialog.vue";
 
 const emit = defineEmits<{
   importData: [val: Event]
-  exportData: [val: string]
+  exportData: [val: { type: string, data?: Article }]
 }>()
 const base = useBaseStore()
 const runtimeStore = useRuntimeStore()
@@ -185,7 +185,7 @@ useWindowClick(() => showExport = false)
                 导出选项
               </div>
               <div class="mini-row">
-                <BaseButton size="small" @click="emit('exportData',{type:'all',data:[]})">全部文章</BaseButton>
+                <BaseButton size="small" @click="emit('exportData',{type:'all'})">全部文章</BaseButton>
               </div>
               <div class="mini-row">
                 <BaseButton size="small" @click="emit('exportData',{type:'chapter',data:article})">当前章节</BaseButton>

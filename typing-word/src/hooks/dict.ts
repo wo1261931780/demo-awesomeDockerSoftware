@@ -161,9 +161,10 @@ export function syncMyDictList(dict: Dict, isCustom = true) {
 }
 
 export function useTranslateWordList() {
+  const runtimeStore = useRuntimeStore()
   let progress = $ref(0)
 
-  function translate(list: Word) {
+  function translate(list: Word[]) {
     requestIdleCallback(() => {
       let count = 0
       for (let index = 0; index < list.length; index++) {

@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<{
   showBorder?: boolean
   static?: boolean
 }>(), {
-  list: [],
+  list: (): any[] => [],
   activeIndex: -1,
   activeId: '',
   isActive: false,

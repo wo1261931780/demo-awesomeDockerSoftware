@@ -11,6 +11,7 @@ import {onMounted, onUnmounted, watch} from "vue";
 import BaseButton from "@/components/BaseButton.vue";
 import Options from "@/pages/practice/Options.vue";
 import BaseIcon from "@/components/BaseIcon.vue";
+import {ElMessage} from "element-plus";
 import MobilePanel from "@/pages/mobile/components/MobilePanel.vue";
 import MiniDialog from "@/components/dialog/MiniDialog.vue";
 import WordList from "@/components/list/WordList.vue";
@@ -52,7 +53,22 @@ function getCurrentPractice() {
   }
 }
 
-function sort(list: Word[]) {
+function sort(type: Sort) {
+  const list: Word[] = cloneDeep(wordData.words)
+  if (type === Sort.reverse) {
+    list.reverse()
+    ElMessage.success('已翻转排序')
+  } else if (type === Sort.random) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      const tmp = list[i]
+      list[i] = list[j]
+      list[j] = tmp
+    }
+    ElMessage.success('已随机排序')
+  } else {
+    return
+  }
   store.currentDict.chapterWords[store.currentDict.chapterIndex] = wordData.words = list
   wordData.index = 0
   syncMyDictList(store.currentDict)
@@ -80,8 +96,7 @@ const {
   isWordCollect,
   toggleWordCollect,
   isWordSimple,
-  toggleWordSimple,
-  toggleWordSimpleWrapper
+  toggleWordSimple
 } = useWordOptions()
 
 let showSortOption = $ref(false)

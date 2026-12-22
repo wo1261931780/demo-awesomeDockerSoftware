@@ -8,7 +8,7 @@ const props = withDefaults(defineProps<{
   list: Article[],
   showTranslate?: boolean
 }>(), {
-  list: [],
+  list: (): Article[] => [],
   showTranslate: true,
 })
 

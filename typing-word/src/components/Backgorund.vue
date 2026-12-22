@@ -54,7 +54,8 @@ onMounted(() => {
   drawBg()
 
   function drawMoon() {
-    let moon: HTMLImageElement = document.getElementById("moon");
+    let moon = document.getElementById("moon") as HTMLImageElement | null;
+    if (!moon) return;
     let centerX = canvas.width - 200,
         centerY = 100,
         width = 80;

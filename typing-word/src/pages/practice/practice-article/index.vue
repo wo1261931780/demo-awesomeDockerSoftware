@@ -211,6 +211,7 @@ function over() {
       correctRate: -1,
       wrongWordNumber: practiceStore.wrongWordNumber,
       wrongWords: practiceStore.wrongWords,
+      inputWordNumber: practiceStore.inputWordNumber,
     }
     stat.correctRate = 100 - Math.trunc(((stat.wrongWordNumber) / (stat.total)) * 100)
     emitter.emit(EventKey.openStatModal, stat)

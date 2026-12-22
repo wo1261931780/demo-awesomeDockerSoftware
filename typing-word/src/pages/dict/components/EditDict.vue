@@ -62,7 +62,7 @@ async function onSubmit() {
       if (props.isAdd) {
         data.id = 'custom-dict-' + Date.now()
         if (store.myDictList.find(v => v.name === data.name)) {
-          return ElMessage.warning('已有相同名称词典！')
+          return void ElMessage.warning('已有相同名称词典！')
         } else {
           store.myDictList.push(data)
           runtimeStore.editDict = data
