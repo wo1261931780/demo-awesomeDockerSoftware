@@ -1,7 +1,30 @@
-overrides:
-  postcss@<8.5.23: "8.5.23"
-  sharp@<0.35.0: "0.35.0"
-  qs@<6.15.2: "6.15.2"
-  minimatch@<9.0.7: "9.0.7"
-  glob@<10.5.0: "10.5.0"
-  serialize-javascript@<7.0.5: "7.0.5"
+packages:
+- .
+allowBuilds:
+  '@parcel/watcher': true
+  '@prisma/client': true
+  '@prisma/engines': true
+  '@swc/core': true
+  '@tailwindcss/oxide': true
+  bcrypt: true
+  better-sqlite3: true
+  bufferutil: true
+  core-js: true
+  core-js-pure: true
+  cpu-features: true
+  cypress: false
+  esbuild: true
+  fsevents: true
+  msw: true
+  node-libcurl: true
+  prisma: true
+  protobufjs: true
+  sharp: true
+  sqlite3: true
+  ssh2: true
+  unplugin-vue-components: true
+  unrs-resolver: true
+  utf-8-validate: true
+  vue-demi: true
+  workerd: true
+  zeromq: true

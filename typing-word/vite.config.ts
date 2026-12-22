@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite'
 import vue from '@vitejs/plugin-vue'
+import ReactivityTransform from '@vue-macros/reactivity-transform/vite'
 import vueJsx from "@vitejs/plugin-vue-jsx";
 import {resolve} from 'path'
 import {visualizer} from "rollup-plugin-visualizer";
@@ -22,9 +23,10 @@ export default defineConfig(async () => {
   })
   return {
     plugins: [
-      vue({
-        reactivityTransform: true
+      ReactivityTransform({
+        include: [/\.vue$/, /\.[jt]sx?$/],
       }),
+      vue(),
       AutoImport({
         resolvers: [ElementPlusResolver()],
       }),
