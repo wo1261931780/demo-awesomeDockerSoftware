@@ -1,6 +1,6 @@
 import { Key, useContext, useState } from 'react';
 import { ButtonGroup, Button, Flexbox } from 'react-basics';
-import thenby from 'thenby';
+import { firstBy } from 'thenby';
 import { percentFilter } from 'lib/filters';
 import ListTable from 'components/metrics/ListTable';
 import { FILTER_PAGES, FILTER_REFERRERS } from 'lib/constants';
@@ -43,7 +43,7 @@ export function RealtimeUrls({ data }: { data: RealtimeData }) {
           y: referrers[key],
         };
       })
-      .sort(thenby.firstBy('y', -1))
+      .sort(firstBy('y', -1))
       .slice(0, limit),
   );
 
@@ -55,7 +55,7 @@ export function RealtimeUrls({ data }: { data: RealtimeData }) {
           y: urls[key],
         };
       })
-      .sort(thenby.firstBy('y', -1))
+      .sort(firstBy('y', -1))
       .slice(0, limit),
   );
 

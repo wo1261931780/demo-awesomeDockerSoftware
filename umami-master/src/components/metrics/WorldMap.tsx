@@ -23,6 +23,7 @@ export function WorldMap({
   className?: string;
 } & HTMLAttributes<HTMLDivElement>) {
   const [tooltip, setTooltipPopup] = useState();
+  const [hoveredCode, setHoveredCode] = useState<string | null>(null);
   const { theme, colors } = useTheme();
   const { locale } = useLocale();
   const { formatMessage, labels } = useMessages();
@@ -84,16 +85,19 @@ export function WorldMap({
                   <Geography
                     key={geo.rsmKey}
                     geography={geo}
-                    fill={getFillColor(code)}
+                    tabIndex={-1}
+                    fill={hoveredCode === code ? colors.map.hoverColor : getFillColor(code)}
                     stroke={colors.map.strokeColor}
                     opacity={getOpacity(code)}
-                    style={{
-                      default: { outline: 'none' },
-                      hover: { outline: 'none', fill: colors.map.hoverColor },
-                      pressed: { outline: 'none' },
+                    style={{ outline: 'none' }}
+                    onMouseOver={() => {
+                      setHoveredCode(code);
+                      handleHover(code);
                     }}
-                    onMouseOver={() => handleHover(code)}
-                    onMouseOut={() => setTooltipPopup(null)}
+                    onMouseOut={() => {
+                      setHoveredCode(null);
+                      setTooltipPopup(null);
+                    }}
                   />
                 );
               });

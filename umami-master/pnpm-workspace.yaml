@@ -28,3 +28,31 @@ allowBuilds:
   vue-demi: true
   workerd: true
   zeromq: true
+overrides:
+  d3-transition: ^3.0.1
+  d3-drag: ^3.0.1
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
+  css-what@>=3.0.0 <8.1.0: ^8.1.0
+  d3-color@>=1.0.2 <3.1.0: ^3.1.0
+  micromatch@<4.0.8: ^4.0.8
+  minimatch@>=7.0.0 <11.0.1: ^11.0.8
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  minimatch@>=9.0.0 <9.0.6: ^11.0.8
+  minimatch@>=9.0.0 <9.0.7: ^11.0.8
+  postcss@<8.5.10: ^8.5.23
+  postcss@<=8.5.11: ^8.5.23
+  postcss@<=8.5.17: ^8.5.23
+  postcss@<=8.5.22: ^8.5.23
+  serialize-javascript@<7.1.3: ^7.1.3
+  serialize-javascript@<=7.0.2: ^7.1.3
+  yaml@>=2.0.0 <2.8.3: ^2.8.3
+
+patchedDependencies:
+  next-basics@0.39.0: patches/next-basics@0.39.0.patch
+  next@15.5.31: patches/next@15.5.31.patch
+  buffer-equal-constant-time@1.0.1: patches/buffer-equal-constant-time@1.0.1.patch
+peerDependencyRules:
+  allowedVersions:
+    'next-basics>next': '15.5.31'
+    '@umami/prisma-client>@prisma/client': '5.22.0'
+    '@formatjs/ts-transformer>ts-jest': '29.4.15'
